@@ -13,15 +13,15 @@ git add -A && git commit -m "..." && git push   # deploys via GitHub Pages
 
 ## Structure
 
-One file, `index.html` (~135KB), containing **nine** pages switched client-side by the
+One file, `index.html` (~135KB), containing **ten** pages switched client-side by the
 router in the main IIFE. Page ids: `p-home`, `p-team`, `p-robots`, `p-outreach`,
-`p-updates`, `p-post-mentorship`, `p-sponsors`, `p-involved`, `p-support`.
+`p-openpig`, `p-updates`, `p-post-mentorship`, `p-sponsors`, `p-involved`, `p-support`.
 
 The router is generic: a page needs only a `<main class="pg" id="p-NAME">` and links
 carrying `data-go="NAME"`. There is no page registry to update. The desktop nav fits
-eight links plus the single "Join a FIRST team" button at 1201px and no more, which is
-why `.nl`/`.ncta`/`.bg` swap to the hamburger at 1200px rather than the 1100px it used
-to be. The bar is also zoom-locked: a script sets `zoom: 1/z` on `.nav` (z read from
+nine links plus the single "Join a FIRST team" button at 1301px and no more, which is
+why `.nl`/`.ncta`/`.bg` swap to the hamburger at 1300px. The "23542" next to the brand is
+hidden at every desktop width because the bar is full. The bar is also zoom-locked: a script sets `zoom: 1/z` on `.nav` (z read from
 `outerWidth/innerWidth`, snapped to the browser's zoom steps, compensated up to 200% and
 no further), so browser zoom leaves the bar alone while the page below it zooms. Because
 the viewport no longer describes the bar's width once that is on, the nav breakpoints are
@@ -32,6 +32,11 @@ Images live in `images/` (originals, never edited) and `images/web/` (the deriva
 the site actually references). `images/embed/` holds smaller copies used only when
 building the standalone file. `technobotz-site-standalone.html` is a portable build with
 every image inlined as a data URI; it is generated, not hand-edited.
+
+`openpig/` is a separate standalone app (its own `index.html`, no site nav or footer) that the
+OpenPig page links to in a new tab. Its contributor form posts to FormSubmit
+(`formsubmit.co/ajax/techno23542@gmail.com`); the first submission triggers one confirmation
+email to that inbox that has to be clicked once.
 
 Splitting into separate HTML files was discussed and **deferred** — it is not started, and
 the focus-management fixes were to be done in the same pass.
