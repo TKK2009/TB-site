@@ -1,0 +1,539 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>OpenPig | TechnoBotz 23542</title><meta name="description" content="OpenPig is a free, open library of STEM outreach lessons written by proven FIRST teams and reviewed by TechnoBotz 23542."><meta property="og:title" content="OpenPig | TechnoBotz 23542"><meta property="og:description" content="A free, open library of STEM outreach lessons. Write it once, share it everywhere."><meta property="og:type" content="website"><meta property="og:url" content="https://technobotz.org/openpig/"><meta property="og:image" content="https://technobotz.org/openpig/thumb.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="pig.png"><link rel="apple-touch-icon" href="pig.png"><base target="_blank"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Big+Shoulders+Stencil+Display:wght@800;900&family=Kalam:wght@700&display=swap"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<style>
+/* PigOS: a desktop computer for free STEM outreach material. Orange screen-print wallpaper, cream paper windows, navy ink. Single committed look. */
+:root{
+  --orange:#F2711C; --orange-d:#D85F0E; --navy:#0B2545; --navy-2:#163F72; --navy-3:#1D4E89;
+  --paper:#F4EFE4; --paper-2:#FBF8F1; --tan:#E3DBCB; --muted:#5A6B82; --pink:#F28C8C; --pink-d:#E06B6B; --ok:#1E7B4F;
+  --f-display:'Big Shoulders Stencil Display', Impact, 'Arial Narrow', sans-serif;
+  --f-body:'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --f-hand:'Kalam', 'Comic Sans MS', cursive;
+  color-scheme: light;
+}
+html,body{height:100%}
+[hidden]{display:none!important}
+body{background:var(--orange);color:var(--navy);font-family:var(--f-body);overflow:hidden;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.screen{position:fixed;inset:0;background-color:var(--orange);background-image:radial-gradient(rgba(11,37,69,.15) 1.3px,transparent 1.8px);background-size:10px 10px}
+.stencil{font-family:var(--f-display);font-weight:900;text-transform:uppercase}
+.caps{font-weight:800;text-transform:uppercase;letter-spacing:.16em;font-size:11px;line-height:1}
+.hand{font-family:var(--f-hand);font-weight:700}
+
+/* ---------- 3D box ---------- */
+.scene{position:relative;width:320px;height:300px;perspective:1800px;perspective-origin:50% 10%;pointer-events:none}
+.d3{transform-style:preserve-3d}
+.stage{position:absolute;left:70px;top:150px;width:180px;height:140px;transform:rotateX(60deg) rotateZ(-42deg);animation:spin 18s ease-in-out infinite alternate}
+@keyframes spin{from{transform:rotateX(60deg) rotateZ(-58deg)}to{transform:rotateX(60deg) rotateZ(-26deg)}}
+.stage>div{position:absolute}
+.floor{inset:0;background:#051226}
+.shadow{left:-10px;top:-10px;width:220px;height:180px;background:rgba(11,37,69,.42);filter:blur(18px);transform:translateZ(-2px) translate(20px,20px)}
+.wall-b{left:0;top:0;width:180px;height:80px;transform-origin:top;transform:rotateX(90deg);background:var(--navy-2)}
+.wall-l{left:0;top:0;width:80px;height:140px;transform-origin:left;transform:rotateY(-90deg);background:var(--navy-3)}
+.wall-r{left:180px;top:0;width:80px;height:140px;transform-origin:left;transform:rotateY(-90deg);background:#0A2240}
+.wall-f{left:0;top:140px;width:180px;height:80px;transform-origin:top;transform:rotateX(90deg);background:var(--navy)}
+.wall-f .lab{position:absolute;inset:0;transform:scaleY(-1)}
+.wall-f .tape{position:absolute;left:0;right:0;top:0;height:14px;background:var(--orange)}
+.wall-f .nm{position:absolute;left:0;right:0;top:22px;text-align:center;font-family:var(--f-display);font-weight:900;font-size:34px;line-height:1;color:var(--paper)}
+.wall-f .gp{position:absolute;left:0;right:0;top:60px;text-align:center;font-weight:800;font-size:6.5px;letter-spacing:.2em;color:var(--orange)}
+.ear{position:absolute;background:var(--pink)}
+.ear.in{background:var(--pink-d)}
+.wall-l img{position:absolute;left:18px;top:42px;width:44px;height:42px;border:2px solid var(--paper);border-radius:50%;transform:rotate(90deg)}
+.card{left:20px;top:20px;width:140px;height:100px}
+.card .lay{position:absolute;inset:0}
+.card .face{position:absolute;inset:0;border:2px solid var(--navy);overflow:hidden}
+.c1{transform:translateZ(116px) rotateZ(4deg);animation:bob1 5s ease-in-out infinite}
+.c2{transform:translateZ(176px) rotateZ(-5deg);animation:bob2 6s ease-in-out infinite}
+.c3{transform:translateZ(236px) rotateZ(7deg);animation:bob3 7s ease-in-out infinite}
+@keyframes bob1{50%{transform:translateZ(126px) rotateZ(6deg)}}
+@keyframes bob2{50%{transform:translateZ(190px) rotateZ(-3deg)}}
+@keyframes bob3{50%{transform:translateZ(252px) rotateZ(9deg)}}
+@media (prefers-reduced-motion:reduce){.stage,.c1,.c2,.c3{animation:none}}
+
+/* ---------- lock screen ---------- */
+#lock{display:flex;flex-direction:column;align-items:center;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 28px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 24px) max(16px,env(safe-area-inset-left,0px));transition:transform .7s cubic-bezier(.7,0,.2,1),opacity .7s}
+#lock.gone{transform:translateY(-100%);opacity:0;pointer-events:none}
+.lk-top{text-align:center}
+.lk-clock{font-family:var(--f-display);font-weight:900;font-size:clamp(64px,12vw,112px);line-height:.85;color:var(--navy);text-shadow:4px 4px 0 var(--paper);font-variant-numeric:tabular-nums}
+.lk-date{margin-top:8px}
+.lk-main{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;margin-top:8px;width:100%;max-width:880px}
+.lk-card{width:min(400px,100%);background:var(--paper);border:3px solid var(--navy);box-shadow:8px 8px 0 var(--navy);padding:0}
+.lk-head{background:var(--navy);color:var(--paper);display:flex;align-items:center;gap:12px;padding:12px 16px}
+.lk-head img{width:46px;height:44px;border:3px solid var(--paper);border-radius:50%;transform:rotate(-6deg)}
+.lk-head h1{margin:0;font-family:var(--f-display);font-size:34px;line-height:.9;font-weight:900;text-transform:uppercase;color:var(--orange)}
+.lk-body{padding:16px;display:flex;flex-direction:column;gap:11px}
+.fld label{display:block;font-weight:800;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:5px}
+.fld input,.fld select,.fld textarea{width:100%;background:var(--paper-2);border:2px solid var(--navy);padding:9px 10px;font-size:15px;border-radius:0}
+.fld textarea{min-height:80px;resize:vertical}
+.fld .opt{font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--navy);background:var(--orange);color:var(--navy);font-weight:900;font-size:15px;padding:11px 16px;cursor:pointer;box-shadow:3px 3px 0 var(--navy);text-transform:uppercase;letter-spacing:.06em}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--navy)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--navy)}
+.btn.ghost{background:var(--paper-2)}
+.btn.navy{background:var(--navy);color:var(--paper);box-shadow:3px 3px 0 var(--orange)}
+.fine{font-size:12px;line-height:1.4;color:var(--muted);margin:0}
+.err{color:#A3300B;font-size:12.5px;font-weight:700;min-height:0;margin:0}
+.lk-foot{margin-top:auto;padding-top:22px;display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.lk-note{font-size:22px;line-height:1.1;transform:rotate(-4deg);max-width:200px;color:var(--navy)}
+
+/* ---------- desktop ---------- */
+#desk{display:none}
+#desk.on{display:block}
+.menubar{position:absolute;left:0;right:0;top:0;height:calc(32px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) max(10px,env(safe-area-inset-right,0px)) 0 max(10px,env(safe-area-inset-left,0px));background:var(--paper);border-bottom:2px solid var(--navy);display:flex;align-items:center;gap:6px;z-index:5000;font-size:13px;font-weight:700}
+.menubar button{background:none;border:0;padding:5px 9px;cursor:pointer;font-weight:700}
+.menubar button:hover,.menubar button[aria-expanded="true"]{background:var(--navy);color:var(--paper)}
+.mb-pig{display:flex;align-items:center;gap:7px}
+.mb-pig img{width:22px;height:21px;border:2px solid var(--navy);border-radius:50%}
+.mb-brand{font-family:var(--f-display);font-weight:900;font-size:18px;letter-spacing:.04em}
+.mb-right{margin-left:auto;display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums}
+.draft{font-size:10px;font-weight:900;letter-spacing:.14em;background:var(--orange);border:1.5px solid var(--navy);padding:2px 6px}
+.menu{position:absolute;top:calc(32px + env(safe-area-inset-top,0px));background:var(--paper);border:2px solid var(--navy);box-shadow:5px 5px 0 var(--navy);min-width:220px;padding:6px;z-index:6000;display:flex;flex-direction:column}
+.menu button{text-align:left;padding:8px 10px;border-radius:0}
+.menu hr{border:0;border-top:1.5px solid rgba(11,37,69,.25);margin:4px 2px}
+
+.icons{position:absolute;top:calc(48px + env(safe-area-inset-top,0px));left:max(18px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:repeat(2,96px);grid-auto-rows:104px;gap:6px 10px}
+.ico{background:none;border:2px solid transparent;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 4px;cursor:pointer}
+.ico:hover,.ico.sel{border-color:var(--navy);background:rgba(244,239,228,.35)}
+.ico span{font-size:12px;font-weight:800;line-height:1.15;text-align:center;color:var(--navy)}
+.fold{position:relative;width:62px;height:48px}
+.fold::before{content:"";position:absolute;left:0;top:0;width:28px;height:12px;background:var(--navy-2);border:2px solid var(--navy);border-bottom:0}
+.fold::after{content:"";position:absolute;left:0;top:9px;right:0;bottom:0;background:var(--navy-3);border:2px solid var(--navy);box-shadow:3px 3px 0 var(--navy)}
+.fold i{position:absolute;z-index:1;right:8px;bottom:8px;width:16px;height:4px;background:var(--orange)}
+.fold b{position:absolute;z-index:1;left:8px;bottom:6px;font-family:var(--f-display);font-size:18px;color:var(--paper);font-weight:900;line-height:1}
+
+.desk-art{position:absolute;right:max(10px,env(safe-area-inset-right,0px));bottom:96px;display:flex;flex-direction:column;align-items:flex-end}
+.desk-art .wm{font-family:var(--f-display);font-weight:900;font-size:120px;line-height:.8;color:var(--navy);opacity:.9;text-shadow:5px 5px 0 var(--paper);text-align:right}
+.desk-art .hand{font-size:21px;transform:rotate(-3deg);margin:6px 18px 0 0}
+
+.dock{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));background:var(--paper);border:2.5px solid var(--navy);box-shadow:6px 6px 0 var(--navy);display:flex;gap:6px;padding:7px 8px;z-index:4900;max-width:calc(100% - 24px)}
+.dk{position:relative;width:54px;height:54px;border:2px solid var(--navy);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:transform .15s}
+.dk:hover{transform:translateY(-6px)}
+.dk .tip{position:absolute;bottom:66px;left:50%;transform:translateX(-50%);background:var(--navy);color:var(--paper);font-size:11px;font-weight:800;white-space:nowrap;padding:4px 7px;opacity:0;pointer-events:none;transition:opacity .15s}
+.dk:hover .tip,.dk:focus-visible .tip{opacity:1}
+.dk .run{position:absolute;bottom:-9px;left:50%;width:6px;height:6px;margin-left:-3px;background:var(--navy);border-radius:50%;display:none}
+.dk.running .run{display:block}
+.dk svg{width:30px;height:30px}
+
+/* ---------- windows ---------- */
+.win{position:absolute;background:var(--paper);border:2.5px solid var(--navy);box-shadow:8px 8px 0 var(--navy);display:flex;flex-direction:column;min-width:300px;min-height:200px;animation:pop .22s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.win.min{display:none}
+.win.max{left:8px!important;top:calc(40px + env(safe-area-inset-top,0px))!important;width:calc(100% - 16px)!important;height:calc(100% - 128px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important}
+.tb{display:flex;align-items:center;gap:10px;background:var(--navy);color:var(--paper);padding:7px 10px;cursor:grab;user-select:none;touch-action:none}
+.tb:active{cursor:grabbing}
+.tb .dots{display:flex;gap:6px}
+.tb .dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--paper);padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;line-height:1;color:transparent}
+.tb .dots button:hover{color:var(--navy)}
+.d-close{background:var(--orange)}.d-min{background:var(--paper)}.d-max{background:var(--pink)}
+.tb .t{flex:1;text-align:center;font-weight:800;font-size:13px;letter-spacing:.04em;margin-right:56px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win.inactive .tb{background:var(--navy-2)}
+.wb{flex:1;overflow:auto;min-height:0}
+
+/* finder */
+.fd{display:flex;height:100%}
+.fd-side{width:190px;flex-shrink:0;border-right:2px solid var(--navy);background:var(--tan);padding:10px 6px;overflow:auto}
+.fd-side h4{margin:8px 8px 6px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.fd-side button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;padding:7px 8px;font-size:13px;font-weight:700;cursor:pointer}
+.fd-side button.on{background:var(--navy);color:var(--paper)}
+.fd-side button .n{margin-left:auto;font-size:11px;opacity:.7;font-variant-numeric:tabular-nums}
+.fd-main{flex:1;display:flex;flex-direction:column;min-width:0}
+.fd-bar{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:2px solid var(--navy);flex-wrap:wrap}
+.fd-bar input{flex:1;min-width:140px;background:var(--paper-2);border:2px solid var(--navy);padding:6px 9px;font-size:13px}
+.chip{border:1.5px solid var(--navy);background:var(--paper-2);padding:4px 9px;font-size:11.5px;font-weight:800;cursor:pointer}
+.chip.on{background:var(--navy);color:var(--paper)}
+.fd-grid{padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;overflow:auto;align-content:start}
+.file{background:var(--paper-2);border:2px solid var(--navy);box-shadow:3px 3px 0 var(--navy);padding:10px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.file:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--navy)}
+.file .doc{width:34px;height:42px;background:var(--paper);border:2px solid var(--navy);position:relative}
+.file .doc::after{content:"";position:absolute;right:-2px;top:-2px;width:10px;height:10px;background:var(--orange);border-left:2px solid var(--navy);border-bottom:2px solid var(--navy)}
+.file.wanted{background:transparent;border-style:dashed;box-shadow:none}
+.file.wanted .doc{border-style:dashed;background:transparent}
+.file .ttl{font-weight:800;font-size:13px;line-height:1.25}
+.file .meta{font-size:11px;color:var(--muted);font-weight:600;margin-top:auto}
+.badge{align-self:flex-start;font-size:9.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border:1.5px solid var(--navy)}
+.badge.live{background:var(--orange)}
+.badge.ex{background:var(--tan)}
+.badge.want{background:transparent}
+.fd-empty{padding:30px;text-align:center;color:var(--muted)}
+.fd-status{border-top:2px solid var(--navy);padding:6px 12px;font-size:11.5px;font-weight:700;color:var(--muted);background:var(--tan)}
+
+/* info, about, forms */
+.pad{padding:18px 20px}
+.pad h2{margin:0 0 6px;font-size:24px;line-height:1.1;font-weight:900;text-wrap:balance}
+.pad h3{margin:16px 0 6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.pad p{font-size:14px;line-height:1.5;margin:0 0 10px;max-width:62ch}
+.pad ul{margin:0;padding-left:18px;font-size:14px;line-height:1.55}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:12px 0}
+.kv div{border:2px solid var(--navy);background:var(--paper-2);padding:7px 9px}
+.kv b{display:block;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-d)}
+.kv span{font-weight:800;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.okbox{border:3px solid var(--navy);background:var(--orange);box-shadow:5px 5px 0 var(--navy);padding:18px;margin:6px 0 14px}
+.okbox h2{margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.steps div{border-top:3px solid var(--navy);padding-top:8px}
+.steps b{font-family:var(--f-display);font-size:32px;line-height:.9;color:var(--orange-d);display:block}
+.steps strong{display:block;font-size:14px;margin-top:4px}
+.steps span{font-size:12.5px;color:var(--muted);line-height:1.4;display:block;margin-top:2px}
+
+/* viewer */
+.vw{display:flex;flex-direction:column;height:100%;background:#D9D2C3}
+.vw-bar{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:2px solid var(--navy);background:var(--paper)}
+.vw-bar .pg{font-weight:800;font-size:13px;font-variant-numeric:tabular-nums}
+.vw-img{flex:1;overflow:auto;display:flex;justify-content:center;padding:14px}
+.vw-img img{width:100%;max-width:640px;height:auto;border:2px solid var(--navy);box-shadow:5px 5px 0 var(--navy);background:#fff;align-self:flex-start}
+.thumbs{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;border-top:2px solid var(--navy);background:var(--paper)}
+.thumbs button{flex-shrink:0;width:46px;padding:0;border:2px solid transparent;background:none;cursor:pointer}
+.thumbs button.on{border-color:var(--orange)}
+.thumbs img{width:100%;display:block}
+
+.trash-list{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.trash-list div{display:flex;align-items:center;gap:10px;border:1.5px dashed var(--navy);padding:8px 10px;font-weight:700;font-size:13px;transition:transform .4s,opacity .4s}
+.trash-list div.bye{transform:translateY(30px) rotate(8deg);opacity:0}
+
+.toast{position:absolute;left:50%;top:calc(50px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--navy);color:var(--paper);padding:10px 16px;font-weight:800;font-size:13px;z-index:7000;box-shadow:4px 4px 0 var(--orange)}
+
+/* phone */
+@media (max-width:760px){
+  .icons{grid-template-columns:repeat(4,1fr);right:max(10px,env(safe-area-inset-right,0px));left:max(10px,env(safe-area-inset-left,0px));grid-auto-rows:96px}
+  .desk-art{bottom:110px;left:0;right:0;align-items:center}
+  .desk-art .wm{font-size:72px;text-align:center}
+  .win{left:6px!important;right:6px;top:calc(38px + env(safe-area-inset-top,0px))!important;width:calc(100% - 12px)!important;height:calc(100% - 120px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;min-width:0;box-shadow:4px 4px 0 var(--navy)}
+  .tb{cursor:default}
+  .tb .d-max{display:none}
+  .fd-side{display:none}
+  .grid2{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .mb-hide{display:none}
+  .dk{width:46px;height:46px}
+  .dk svg{width:26px;height:26px}
+  .lk-note{display:none}
+}
+</style>
+
+<!-- ================= LOCK SCREEN ================= -->
+<section id="lock" class="screen" aria-label="Open Pig sign in">
+  <div class="lk-top">
+    <div class="caps lk-date" id="lkDate">&nbsp;</div>
+    <div class="lk-clock" id="lkClock">12:00</div>
+  </div>
+  <div class="lk-main">
+    <div class="scene" aria-hidden="true">
+      <div class="stage d3">
+        <div class="shadow"></div>
+        <div class="floor"></div>
+        <div class="wall-b"></div>
+        <div class="wall-l d3">
+          <img src="pig.png" alt="">
+          <div class="ear" style="left:80px;top:16px;width:22px;height:44px"></div>
+          <div class="ear" style="left:102px;top:24px;width:14px;height:28px"></div>
+          <div class="ear in" style="left:80px;top:26px;width:18px;height:24px"></div>
+          <div class="ear" style="left:80px;top:82px;width:22px;height:44px"></div>
+          <div class="ear" style="left:102px;top:90px;width:14px;height:28px"></div>
+          <div class="ear in" style="left:80px;top:92px;width:18px;height:24px"></div>
+        </div>
+        <div class="wall-r"></div>
+        <div class="wall-f d3"><div class="lab"><div class="tape"></div><div class="nm">OPEN PIG</div><div class="gp">FREE STEM OUTREACH · SHARE IT</div></div></div>
+        <div class="card c1 d3"><div class="lay" style="background:#020A16;transform:translateZ(-6px)"></div><div class="face" style="background:var(--navy);border-color:var(--paper)"><div style="height:22px;background:var(--orange)"></div><div style="position:absolute;left:14px;bottom:12px;width:14px;height:30px;background:var(--paper)"></div><div style="position:absolute;left:34px;bottom:12px;width:14px;height:48px;background:var(--paper)"></div><div style="position:absolute;left:54px;bottom:12px;width:14px;height:62px;background:var(--orange)"></div></div></div>
+        <div class="card c2 d3"><div class="lay" style="background:#A99F8E;transform:translateZ(-5px)"></div><div class="face" style="background:var(--paper)"><div style="position:absolute;left:12px;top:14px;width:70px;height:5px;background:var(--navy)"></div><div style="position:absolute;left:12px;top:28px;width:56px;height:4px;background:var(--navy);opacity:.4"></div><div style="position:absolute;left:12px;top:38px;width:62px;height:4px;background:var(--navy);opacity:.4"></div><div style="position:absolute;right:10px;bottom:8px;width:52px;height:52px;border:3px solid var(--orange);border-radius:50%;transform:rotate(-14deg);display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:900;color:var(--orange);text-align:center;line-height:1">SHARED<br>&amp;<br>CREDITED</div></div></div>
+        <div class="card c3 d3"><div class="lay" style="background:#A99F8E;transform:translateZ(-5px)"></div><div class="face" style="background:var(--paper);padding:10px 12px;font-family:var(--f-hand);font-size:12px;line-height:1.1;color:var(--navy-3)"><div style="font-family:var(--f-body);font-weight:900;font-size:8px;letter-spacing:.14em;color:var(--navy)">LESSON PLAN</div>Meet the Robots<br>45 min, ages 9+<div style="color:var(--orange-d);margin-top:6px;border-top:1.5px solid var(--navy);padding-top:4px">by: anyone ✓</div></div></div>
+      </div>
+    </div>
+    <form class="lk-card" id="lockForm" novalidate>
+      <div class="lk-head"><img src="pig.png" alt="Open Pig logo"><div><h1>Open Pig</h1><div class="caps" style="font-size:9.5px;margin-top:4px">Free STEM outreach library</div></div></div>
+      <div class="lk-body">
+        <p style="margin:0;font-size:14px;line-height:1.45;font-weight:600">Slides, lesson plans and activities for teaching STEM to people who are new to it. Free for teachers, clubs, libraries and teams.</p>
+        <div class="fld"><label for="lkName">Your name</label><input id="lkName" autocomplete="given-name" placeholder="First name is fine" required></div>
+        <div class="fld"><label for="lkEmail">Email</label><input id="lkEmail" type="email" autocomplete="email" placeholder="you@example.org" required></div>
+        <div class="fld"><label for="lkRole">I'm a…</label>
+          <select id="lkRole" required><option value="">Choose one</option><option>Teacher or educator</option><option>Student</option><option>Robotics or STEM team member</option><option>Coach or mentor</option><option>Parent</option><option>Librarian or community organizer</option><option>Other</option></select></div>
+        <div class="fld"><label for="lkOrg">School, team or group <span class="opt">(optional)</span></label><input id="lkOrg" autocomplete="organization" placeholder="e.g. Lincoln Middle School"></div>
+        <p class="err" id="lkErr" role="alert"></p>
+        <button class="btn" type="submit">Unlock Open Pig →</button>
+        <p class="fine">We only use this to count who's using Open Pig and to send occasional updates. We never share it.</p>
+      </div>
+    </form>
+  </div>
+  <div class="lk-foot">
+    <span class="caps" style="font-size:10.5px">A TechnoBotz project · FTC 23542</span>
+    <span class="caps" style="font-size:10.5px">Free · CC BY 4.0</span>
+  </div>
+</section>
+
+<!-- ================= DESKTOP ================= -->
+<section id="desk" class="screen" aria-label="Open Pig desktop">
+  <header class="menubar">
+    <button class="mb-pig" id="pigMenuBtn" aria-haspopup="true" aria-expanded="false"><img src="pig.png" alt=""><span class="mb-brand">PigOS</span></button>
+    <button class="mb-hide" data-open="library">Library</button>
+    <button class="mb-hide" data-open="submit">Share</button>
+    <button class="mb-hide" data-open="about">Help</button>
+    <div class="mb-right"><span class="draft">DRAFT</span><span class="mb-hide" id="mbUser"></span><span id="mbClock"></span></div>
+  </header>
+  <div class="menu" id="pigMenu" hidden style="left:8px">
+    <button data-open="about">About Open Pig</button>
+    <button data-open="packet">Contributor packet</button>
+    <hr>
+    <button data-open="submit">Share something…</button>
+    <hr>
+    <button id="lockBtn">Lock screen</button>
+    <button id="signOutBtn">Sign out</button>
+  </div>
+
+  <div class="icons" id="icons"></div>
+
+  <div class="desk-art" aria-hidden="true">
+    <div class="wm">Open<br>Pig</div>
+    <div class="hand">write it once. share it everywhere.</div>
+  </div>
+
+  <div id="wins"></div>
+
+  <nav class="dock" aria-label="Apps">
+    <button class="dk" data-app="library" style="background:var(--navy)"><svg viewBox="0 0 32 32" fill="none" stroke="#F4EFE4" stroke-width="2.4"><path d="M4 9h9l3 3h12v14H4z"/><path d="M4 14h24" stroke="#F2711C"/></svg><span class="tip">Library</span><span class="run"></span></button>
+    <button class="dk" data-app="packet" style="background:var(--paper-2)"><svg viewBox="0 0 32 32" fill="none" stroke="#0B2545" stroke-width="2.4"><path d="M8 4h12l5 5v19H8z"/><path d="M12 14h9M12 19h9M12 24h6" stroke="#F2711C"/></svg><span class="tip">Contributor packet</span><span class="run"></span></button>
+    <button class="dk" data-app="submit" style="background:var(--orange)"><svg viewBox="0 0 32 32" fill="none" stroke="#0B2545" stroke-width="2.6"><path d="M16 7v18M7 16h18"/></svg><span class="tip">Feed the Pig</span><span class="run"></span></button>
+    <button class="dk" data-app="about" style="background:var(--pink)"><svg viewBox="0 0 32 32" fill="none" stroke="#0B2545" stroke-width="2.4"><circle cx="16" cy="16" r="11"/><path d="M16 14v8M16 10v.5" stroke-linecap="round"/></svg><span class="tip">About</span><span class="run"></span></button>
+    <button class="dk" data-app="trash" style="background:var(--tan)"><svg viewBox="0 0 32 32" fill="none" stroke="#0B2545" stroke-width="2.4"><path d="M7 9h18M12 9V6h8v3M9 9l1.5 18h11L23 9"/><path d="M14 14v8M18 14v8" stroke="#F2711C"/></svg><span class="tip">Trash</span><span class="run"></span></button>
+  </nav>
+</section>
+
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>typeof u==="string"&&/^https:\/\//.test(u)?u:"";
+const mem={};const store={get(k){try{const r=localStorage.getItem(k);if(r!==null)return JSON.parse(r)}catch(e){}return k in mem?mem[k]:null},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){delete mem[k];try{localStorage.removeItem(k)}catch(e){}}};
+
+/* ---------- folders + wanted topics (content of the page) ---------- */
+const FOLDERS=[
+ {id:"getting-started",name:"Getting Started",l:"A",want:[["What is a robot? Games and cardboard","Ages 6–10"],["The engineering design process: build a paper tower","Ages 8–14"],["What is FIRST, and how do you join or start a team?","Families"],["STEM careers: what engineers actually do","Ages 11–18"]]},
+ {id:"programming",name:"Programming",l:"B",want:[["Blocks programming for first-time coders","Ages 9–14"],["First steps in Python or Java","Ages 13–18"],["Sensors 101: how robots see and feel","Ages 11–18"],["Debugging: how to find and fix a bug","Ages 12–18"],["Arduino basics: blink, buttons and buzzers","Ages 11–18"]]},
+ {id:"design",name:"Design & CAD",l:"C",want:[["CAD in an hour with free browser tools","Ages 11–18"],["Designing a part for 3D printing","Ages 12–18"],["Prototyping fast with cardboard and tape","Ages 8–16"]]},
+ {id:"building",name:"Building",l:"D",want:[["Gears and gear ratios, hands-on","Ages 10–16"],["Simple machines: levers, pulleys and wheels","Ages 6–12"],["Tool and shop safety basics","All ages"]]},
+ {id:"electronics",name:"Electronics",l:"E",want:[["ESD safety and handling electronics","Ages 12–18"],["First circuits: LEDs on a breadboard","Ages 10–16"],["Batteries, wiring and power safety","Ages 12–18"]]},
+ {id:"outreach",name:"Outreach",l:"F",want:[["Run a demo table or recruitment night","Organizers"],["Plan a STEM camp, day by day","Organizers"],["Host a library or community workshop","Organizers"],["Teaching tips for student volunteers","Volunteers"]]},
+ {id:"leadership",name:"Business & Leadership",l:"G",want:[["Outreach strategy: goals and measuring impact","Organizers"],["Finding sponsors: what to look for in companies","Teams & clubs"],["Writing a sponsorship pitch","Teams & clubs"],["Budgeting and fundraising for a student group","Teams & clubs"]]},
+ {id:"beyond",name:"STEM Beyond Robots",l:"H",want:[["Physics of motion with a moving robot","Ages 12–18"],["Collecting and graphing real sensor data","Ages 11–18"],["Bio-inspired design: ideas from nature","Ages 9–16"],["Engineering for sustainability","Ages 11–18"]]}
+];
+const FOLDER=Object.fromEntries(FOLDERS.map(f=>[f.id,f]));
+let LIB=[];            // published resources (none yet; the library shows its built-in folders)
+
+/* ---------- clock ---------- */
+function tick(){const d=new Date();const t=d.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});
+ $("#lkClock").textContent=t.replace(/\s?[AP]M/i,"");$("#mbClock").textContent=d.toLocaleDateString([], {weekday:"short"})+" "+t;
+ $("#lkDate").textContent=d.toLocaleDateString([], {weekday:"long",month:"long",day:"numeric"});}
+tick();setInterval(tick,15000);
+
+/* ---------- toast ---------- */
+function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;$("#desk").appendChild(t);setTimeout(()=>t.remove(),2600);}
+
+/* ---------- lock / sign in ---------- */
+let me=store.get("op_user");
+$("#lockForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const name=$("#lkName").value.trim(),email=$("#lkEmail").value.trim(),role=$("#lkRole").value,org=$("#lkOrg").value.trim();
+  const err=$("#lkErr");
+  if(!name){err.textContent="Add your name to unlock.";$("#lkName").focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent="That email doesn't look right. Check for a typo.";$("#lkEmail").focus();return}
+  if(!role){err.textContent="Pick what best describes you.";$("#lkRole").focus();return}
+  err.textContent="";
+  me={name,email,role,org,at:new Date().toISOString()};store.set("op_user",me);
+  unlock(true);
+});
+function unlock(first){
+  $("#mbUser").textContent=me?me.name:"";
+  $("#desk").classList.add("on");
+  requestAnimationFrame(()=>$("#lock").classList.add("gone"));
+  if(!document.querySelector(".win")){ if(first) openApp("welcome"); else openApp("library"); }
+}
+function lockScreen(){$("#lock").classList.remove("gone");closeMenu();if(me){$("#lkName").value=me.name;$("#lkEmail").value=me.email;$("#lkRole").value=me.role;$("#lkOrg").value=me.org||""}}
+$("#lockBtn").onclick=lockScreen;
+$("#signOutBtn").onclick=()=>{store.del("op_user");me=null;document.querySelectorAll(".win").forEach(w=>w.remove());syncDock();$("#lockForm").reset();lockScreen()};
+
+/* ---------- menu ---------- */
+const pm=$("#pigMenu"),pmb=$("#pigMenuBtn");
+function closeMenu(){pm.hidden=true;pmb.setAttribute("aria-expanded","false")}
+pmb.onclick=e=>{e.stopPropagation();const o=pm.hidden;pm.hidden=!o;pmb.setAttribute("aria-expanded",String(o))};
+document.addEventListener("click",e=>{if(!pm.contains(e.target)&&e.target!==pmb)closeMenu()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b){closeMenu();openApp(b.dataset.open)}});
+
+/* ---------- desktop icons ---------- */
+function renderIcons(){
+  $("#icons").innerHTML=FOLDERS.map(f=>`<button class="ico" data-folder="${f.id}"><div class="fold"><b>${f.l}</b><i></i></div><span>${esc(f.name)}</span></button>`).join("");
+  $("#icons").querySelectorAll(".ico").forEach(b=>{
+    b.addEventListener("click",()=>{$("#icons").querySelectorAll(".ico").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");if(matchMedia("(max-width:760px)").matches||b.dataset.tapped)openApp("library",{folder:b.dataset.folder});b.dataset.tapped="1";setTimeout(()=>delete b.dataset.tapped,400)});
+    b.addEventListener("dblclick",()=>openApp("library",{folder:b.dataset.folder}));
+  });
+}
+renderIcons();
+
+/* ---------- window manager ---------- */
+let Z=100,cascade=0;
+const W={};
+function syncDock(){document.querySelectorAll(".dk").forEach(d=>d.classList.toggle("running",!!W[d.dataset.app]))}
+document.querySelectorAll(".dk").forEach(d=>d.addEventListener("click",()=>{const w=W[d.dataset.app];if(w&&!w.el.classList.contains("min")&&w.el.style.zIndex==Z){w.el.classList.add("min")}else openApp(d.dataset.app)}));
+function focusWin(el){Z++;el.style.zIndex=Z;document.querySelectorAll(".win").forEach(w=>w.classList.toggle("inactive",w!==el))}
+function openApp(id,opts={}){
+  const app=APPS[id];if(!app)return;
+  let w=W[id];
+  if(w){w.el.classList.remove("min");focusWin(w.el);if(app.update)app.update(w,opts);return}
+  const el=document.createElement("div");el.className="win";el.setAttribute("role","dialog");el.setAttribute("aria-label",app.title);
+  const dw=innerWidth,dh=innerHeight;const ww=Math.min(app.w||720,dw-40),wh=Math.min(app.h||480,dh-150);
+  el.style.width=ww+"px";el.style.height=wh+"px";
+  el.style.left=Math.max(10,Math.min(dw-ww-10,(dw-ww)/2+cascade*28))+"px";el.style.top=Math.max(44,Math.min(dh-wh-90,(dh-wh)/2-30+cascade*28))+"px";cascade=(cascade+1)%5;
+  el.innerHTML=`<div class="tb"><div class="dots"><button class="d-close" aria-label="Close">×</button><button class="d-min" aria-label="Minimize">–</button><button class="d-max" aria-label="Zoom">+</button></div><div class="t">${esc(app.title)}</div></div><div class="wb"></div>`;
+  $("#wins").appendChild(el);
+  w=W[id]={el,body:$(".wb",el),state:{}};
+  $(".d-close",el).onclick=e=>{e.stopPropagation();el.remove();delete W[id];syncDock()};
+  $(".d-min",el).onclick=e=>{e.stopPropagation();el.classList.add("min")};
+  $(".d-max",el).onclick=e=>{e.stopPropagation();el.classList.toggle("max")};
+  el.addEventListener("pointerdown",()=>focusWin(el));
+  drag(el,$(".tb",el));
+  focusWin(el);app.render(w,opts);syncDock();
+}
+function drag(el,h){
+  let sx,sy,ox,oy,on=false;
+  h.addEventListener("pointerdown",e=>{if(e.target.closest("button")||matchMedia("(max-width:760px)").matches||el.classList.contains("max"))return;on=true;sx=e.clientX;sy=e.clientY;ox=el.offsetLeft;oy=el.offsetTop;h.setPointerCapture(e.pointerId)});
+  h.addEventListener("pointermove",e=>{if(!on)return;el.style.left=Math.max(-el.offsetWidth+120,Math.min(innerWidth-120,ox+e.clientX-sx))+"px";el.style.top=Math.max(34,Math.min(innerHeight-60,oy+e.clientY-sy))+"px"});
+  h.addEventListener("pointerup",()=>on=false);
+  h.addEventListener("dblclick",e=>{if(!e.target.closest("button"))el.classList.toggle("max")});
+}
+
+/* ---------- apps ---------- */
+const AGES=["All","Kids","Teens","Adults"];
+function ageBucket(a){a=(a||"").toLowerCase();if(/families|parent|organizer|teacher|adult|team|volunteer|mentor/.test(a))return"Adults";const m=a.match(/(\d+)/);if(!m)return"All";return(+m[1])<11?"Kids":"Teens"}
+function itemsFor(folder){
+  const pub=LIB.filter(r=>folder==="all"||r.folder===folder).map(r=>({kind:r.example?"ex":"live",...r}));
+  const fs=folder==="all"?FOLDERS:[FOLDER[folder]].filter(Boolean);
+  const want=[];fs.forEach(f=>f.want.forEach(([t,a])=>{if(!pub.some(p=>p.title===t))want.push({kind:"want",title:t,audience:a,folder:f.id})}));
+  return pub.concat(want);
+}
+const APPS={
+ welcome:{title:"Welcome",w:560,h:440,render(w){
+   w.body.innerHTML=`<div class="pad"><div class="caps" style="color:var(--orange-d)">Welcome${me?", "+esc(me.name):""}</div>
+   <h2 style="margin-top:6px">This is Open Pig. Everything here is free to use.</h2>
+   <p>Open Pig is a shared library of STEM outreach material: slides, lesson plans and activities written for people who are brand new to STEM. Anyone can use them, and anyone can add to them.</p>
+   <div class="steps"><div><b>1</b><strong>Open a folder</strong><span>Topics live in the folders on your desktop.</span></div><div><b>2</b><strong>Grab a lesson</strong><span>Open a file to see the plan and the slides.</span></div><div><b>3</b><strong>Feed the pig</strong><span>Share something you've taught with the + in the dock.</span></div></div>
+   <div class="row"><button class="btn" data-open="library">Open the library</button><button class="btn ghost" data-open="submit">Share something</button></div></div>`;
+ }},
+ library:{title:"Library",w:820,h:520,render(w,o){w.state.folder=o.folder||"all";w.state.q="";w.state.age="All";this.draw(w)},update(w,o){if(o.folder){w.state.folder=o.folder;this.draw(w)}},
+  draw(w){
+   const s=w.state;const counts=f=>itemsFor(f).filter(i=>i.kind!=="want").length;
+   const side=`<button data-f="all" class="${s.folder==="all"?"on":""}">All resources <span class="n">${counts("all")}</span></button><h4>Folders</h4>`+FOLDERS.map(f=>`<button data-f="${f.id}" class="${s.folder===f.id?"on":""}">${esc(f.name)} <span class="n">${counts(f.id)}</span></button>`).join("");
+   let items=itemsFor(s.folder);
+   if(s.q){const q=s.q.toLowerCase();items=items.filter(i=>(i.title+" "+(i.audience||"")+" "+(i.team||"")).toLowerCase().includes(q))}
+   if(s.age!=="All")items=items.filter(i=>ageBucket(i.audience)===s.age);
+   const live=items.filter(i=>i.kind!=="want").length,want=items.length-live;
+   const name=s.folder==="all"?"All resources":FOLDER[s.folder].name;
+   w.body.innerHTML=`<div class="fd"><aside class="fd-side">${side}</aside><div class="fd-main">
+     <div class="fd-bar"><input id="libQ" type="search" placeholder="Search lessons, topics, teams" value="${esc(s.q)}" aria-label="Search">${AGES.map(a=>`<button class="chip ${s.age===a?"on":""}" data-age="${a}">${a}</button>`).join("")}</div>
+     <div class="fd-grid">${items.length?items.map((i,n)=>`<button class="file ${i.kind==="want"?"wanted":""}" data-i="${n}"><div class="doc"></div><span class="badge ${i.kind}">${i.kind==="live"?"Ready":i.kind==="ex"?"Example":"Wanted"}</span><span class="ttl">${esc(i.title)}</span><span class="meta">${esc(i.audience||"")}${i.length?" · "+esc(i.length):""}${i.team?"<br>by "+esc(i.team):""}</span></button>`).join(""):`<div class="fd-empty">Nothing matches. Try another search, or <button class="chip" data-open="submit">share one</button>.</div>`}</div>
+     <div class="fd-status">${esc(name)} · ${live} ready · ${want} wanted (be the first to make one)</div></div></div>`;
+   w.body.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{s.folder=b.dataset.f;this.draw(w)});
+   w.body.querySelectorAll("[data-age]").forEach(b=>b.onclick=()=>{s.age=b.dataset.age;this.draw(w)});
+   const q=$("#libQ",w.body);q.oninput=()=>{s.q=q.value;clearTimeout(w.t);w.t=setTimeout(()=>{this.draw(w);const n=$("#libQ",w.body);n.focus();n.setSelectionRange(n.value.length,n.value.length)},180)};
+   w.body.querySelectorAll(".file").forEach(b=>b.onclick=()=>openApp("info",{item:items[+b.dataset.i]}));
+  }},
+ info:{title:"File info",w:540,h:520,render(w,o){this.update(w,o)},update(w,o){
+   const i=o.item;if(!i)return;$(".t",w.el).textContent=i.title;
+   if(i.kind==="want"){
+     w.body.innerHTML=`<div class="pad"><span class="badge want">Wanted</span><h2 style="margin-top:10px">${esc(i.title)}</h2><p>Nobody has shared this one yet. If you've taught something like it, send it in and your name goes on it for everyone who uses it.</p>
+     <div class="kv"><div><b>Folder</b><span>${esc(FOLDER[i.folder]?.name||"")}</span></div><div><b>Audience</b><span>${esc(i.audience)}</span></div></div>
+     <div class="row"><button class="btn" id="buildIt">Make this one</button><button class="btn ghost" data-open="packet">How to make it</button></div></div>`;
+     $("#buildIt",w.body).onclick=()=>openApp("submit",{topic:i.folder,title:i.title,audience:i.audience});return;
+   }
+   const obj=(i.objectives||[]).map(x=>`<li>${esc(x)}</li>`).join("");
+   const syl=safeUrl(i.syllabusUrl),sl=safeUrl(i.slidesUrl);
+   w.body.innerHTML=`<div class="pad"><span class="badge ${i.kind}">${i.kind==="ex"?"Example":"Ready to use"}</span><h2 style="margin-top:10px">${esc(i.title)}</h2>
+   <p>${esc(i.summary||"")}</p>
+   <div class="kv"><div><b>Audience</b><span>${esc(i.audience||"")}</span></div><div><b>Length</b><span>${esc(i.length||"")}</span></div><div><b>Experience</b><span>${esc(i.experience||"None")}</span></div><div><b>Made by</b><span>${esc(i.team||"")}</span></div></div>
+   ${obj?`<h3>By the end, people can</h3><ul>${obj}</ul>`:""}
+   <div class="row">${syl?`<a class="btn" href="${esc(syl)}" target="_blank" rel="noopener">Open syllabus ↗</a>`:""}${sl?`<a class="btn ghost" href="${esc(sl)}" target="_blank" rel="noopener">Open slides ↗</a>`:""}
+   ${i.packetPage?`<button class="btn" id="pk1">View syllabus</button><button class="btn ghost" id="pk2">View slides</button>`:""}</div>
+   <p class="fine" style="margin-top:14px">Free to use and adapt under CC BY 4.0. Keep the credit to ${esc(i.team||"the author")}.</p></div>`;
+   if(i.packetPage){$("#pk1",w.body).onclick=()=>openApp("packet",{page:i.packetPage});$("#pk2",w.body).onclick=()=>openApp("packet",{page:i.packetPage+1})}
+ }},
+ packet:{title:"Contributor packet",w:640,h:620,render(w,o){w.state.p=o.page||1;this.draw(w)},update(w,o){if(o.page){w.state.p=o.page;this.draw(w)}},
+  draw(w){const p=w.state.p,N=8;
+   w.body.innerHTML=`<div class="vw"><div class="vw-bar"><button class="chip" id="pv" ${p<=1?"disabled":""}>← Prev</button><span class="pg">Page ${p} of ${N}</span><button class="chip" id="nx" ${p>=N?"disabled":""}>Next →</button><a class="chip" style="margin-left:auto;text-decoration:none" href="OpenPig_Contributor_Packet.pdf" target="_blank" rel="noopener">Full PDF ↗</a></div>
+   <div class="vw-img"><img src="p${p}.jpg" alt="Contributor packet page ${p}"></div>
+   <div class="thumbs">${Array.from({length:N},(_,k)=>`<button class="${k+1===p?"on":""}" data-p="${k+1}" aria-label="Page ${k+1}"><img src="p${k+1}.jpg" alt=""></button>`).join("")}</div></div>`;
+   $("#pv",w.body).onclick=()=>{w.state.p=Math.max(1,p-1);this.draw(w)};$("#nx",w.body).onclick=()=>{w.state.p=Math.min(N,p+1);this.draw(w)};
+   w.body.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{w.state.p=+b.dataset.p;this.draw(w)});
+  }},
+ submit:{title:"Feed the Pig",w:620,h:600,render(w,o){this.draw(w,o)},update(w,o){if(o.title)this.draw(w,o)},
+  draw(w,o={}){
+   w.body.innerHTML=`<form class="pad" id="subForm" novalidate>
+   <div class="caps" style="color:var(--orange-d)">Share something</div><h2 style="margin-top:6px">Feed the pig.</h2>
+   <p>Taught STEM to beginners? Send us your slides, lesson plan or activity. We review it within a week and publish it with your name on it.</p>
+   <div class="grid2">
+    <div class="fld"><label for="sName">Your name</label><input id="sName" value="${esc(me?.name||"")}"></div>
+    <div class="fld"><label for="sEmail">Email</label><input id="sEmail" type="email" value="${esc(me?.email||"")}"></div>
+    <div class="fld"><label for="sOrg">Credit it to <span class="opt">(team, school or you)</span></label><input id="sOrg" value="${esc(me?.org||"")}"></div>
+    <div class="fld"><label for="sTopic">Folder</label><select id="sTopic">${FOLDERS.map(f=>`<option value="${f.id}" ${o.topic===f.id?"selected":""}>${esc(f.name)}</option>`).join("")}<option value="other">Something else</option></select></div>
+    <div class="fld"><label for="sTitle">Title</label><input id="sTitle" value="${esc(o.title||"")}" placeholder="e.g. Intro to circuits"></div>
+    <div class="fld"><label for="sAud">Who it's for</label><input id="sAud" value="${esc(o.audience||"")}" placeholder="e.g. Ages 10–14, no experience"></div>
+   </div>
+   <div class="fld" style="margin-top:11px"><label for="sLink">Link to your files <span class="opt">(Google Drive, Slides, etc.)</span></label><input id="sLink" type="url" placeholder="https://"></div>
+   <div class="fld" style="margin-top:11px"><label for="sMsg">Anything we should know? <span class="opt">(optional)</span></label><textarea id="sMsg" placeholder="Where you ran it, what worked, or just an idea you want help building"></textarea></div>
+   <label style="display:flex;gap:9px;align-items:flex-start;margin-top:12px;font-size:13px;line-height:1.4;font-weight:600"><input type="checkbox" id="sOk" style="margin-top:3px;accent-color:var(--orange)"> It's our own work, we have permission for any photos of people, and it can be shared free under CC BY 4.0.</label>
+   <p class="err" id="sErr" role="alert" style="margin-top:8px"></p>
+   <div class="row"><button class="btn" type="submit">Send it in</button><button class="btn ghost" type="button" data-open="packet">What should I send?</button></div>
+   <p class="fine" style="margin-top:12px">No files yet? Send just a title and an idea. We'll help you shape it.</p></form>`;
+   $("#subForm",w.body).onsubmit=async e=>{e.preventDefault();
+     const v=id=>$("#"+id,w.body).value.trim();const err=$("#sErr",w.body);
+     if(!v("sName")||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("sEmail"))){err.textContent="Add your name and a working email so we can reply.";return}
+     if(!v("sTitle")){err.textContent="Give it a title, even a rough one.";return}
+     if(v("sLink")&&!/^https:\/\//.test(v("sLink"))){err.textContent="The link should start with https://";return}
+     if(!$("#sOk",w.body).checked){err.textContent="Tick the box to confirm it can be shared.";return}
+     const rec={name:v("sName"),email:v("sEmail"),credit:v("sOrg"),folder:v("sTopic"),title:v("sTitle"),audience:v("sAud"),link:v("sLink"),message:v("sMsg"),at:new Date().toISOString(),status:"new"};
+     const sb=$("button[type=submit]",w.body);sb.disabled=true;sb.textContent="Sending…";err.textContent="";
+     let saved=false;
+     try{
+       const r=await fetch("https://formsubmit.co/ajax/techno23542@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+         body:JSON.stringify({_subject:"Open Pig: "+rec.title,_template:"table",_captcha:"false",_replyto:rec.email,
+           Name:rec.name,Email:rec.email,"Credit to":rec.credit,Folder:rec.folder,Title:rec.title,"Who it's for":rec.audience,"Files":rec.link,Notes:rec.message,"Sent at":rec.at})});
+       const j=await r.json().catch(()=>({}));
+       saved=r.ok&&String(j.success)!=="false";
+     }catch(x){saved=false}
+     if(!saved){const txt=`Open Pig submission\nName: ${rec.name}\nEmail: ${rec.email}\nCredit to: ${rec.credit}\nFolder: ${rec.folder}\nTitle: ${rec.title}\nWho it's for: ${rec.audience}\nFiles: ${rec.link}\nNotes: ${rec.message}`;
+       w.body.innerHTML=`<div class="pad"><div class="okbox"><div class="caps">Almost there</div><h2 style="margin-top:6px">Send it to us by email.</h2></div>
+       <p>We couldn't send that from here, so we wrote the email for you. Copy it and send it to <b style="user-select:all">techno23542@gmail.com</b> with the subject <b>Open Pig: ${esc(rec.title)}</b>.</p>
+       <div class="fld"><label for="sCopy">Your submission</label><textarea id="sCopy" readonly style="min-height:170px">${esc(txt)}</textarea></div>
+       <div class="row"><button class="btn" id="cp">Copy text</button><button class="btn ghost" id="cpAddr">Copy email address</button><button class="btn ghost" id="back">Edit</button></div></div>`;
+       const ta=$("#sCopy",w.body);
+       const copy=(t,b)=>{navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(()=>{b.textContent="Copied"},()=>{ta.select()}):ta.select()};
+       $("#cp",w.body).onclick=e=>copy(txt,e.currentTarget);$("#cpAddr",w.body).onclick=e=>copy("techno23542@gmail.com",e.currentTarget);$("#back",w.body).onclick=()=>this.draw(w,rec);
+       return}
+     w.body.innerHTML=`<div class="pad"><div class="okbox"><div class="caps">Received</div><h2 style="margin-top:6px">Oink. Thank you, ${esc(rec.name)}.</h2></div>
+     <p><b>"${esc(rec.title)}"</b> is in the review pile. Two reviewers check every resource, and we'll reply to <b>${esc(rec.email)}</b> within a week.</p>
+     <h3>What happens next</h3><ul><li>We test it like a newcomer would</li><li>We send any small fixes</li><li>It goes live with your name on it</li></ul>
+     <div class="row"><button class="btn ghost" id="again">Share another</button><button class="btn" data-open="library">Back to the library</button></div></div>`;
+     $("#again",w.body).onclick=()=>this.draw(w);
+   };
+  }},
+ about:{title:"About Open Pig",w:620,h:560,render(w){
+   w.body.innerHTML=`<div class="pad"><div style="display:flex;gap:14px;align-items:center"><img src="pig.png" alt="" style="width:64px;height:61px;border:3px solid var(--navy);border-radius:50%;transform:rotate(-6deg)"><div><div class="caps" style="color:var(--orange-d)">About</div><h2 style="margin-top:4px">A free library of STEM outreach, built by the people who teach it.</h2></div></div>
+   <p style="margin-top:12px">Every teacher, club and team that runs a STEM workshop ends up building the same slides from scratch. Open Pig collects the ones that work, checks them, and gives them to everyone for free. Write it once, share it everywhere.</p>
+   <h3>Who it's for</h3><p>Anyone teaching STEM to beginners: teachers, librarians, scout leaders, after-school programs, robotics teams, parents and students.</p>
+   <h3>What's inside</h3><p>Each resource has a syllabus (objectives, what to say, materials, room setup) and a slide deck anyone can present.</p>
+   <h3>Why a pig?</h3><p>It's our mascot. And like a piggy bank, every lesson you put in saves someone else hours.</p>
+   <h3>Who runs it</h3><p>Open Pig is a project of TechnoBotz (FTC 23542), a student-run nonprofit in Frisco, Texas. Questions: <b style="user-select:all">techno23542@gmail.com</b></p>
+   <div class="row"><button class="btn" data-open="submit">Share something</button><button class="btn ghost" data-open="packet">Contributor packet</button></div></div>`;
+ }},
+ trash:{title:"Trash",w:460,h:360,render(w){
+   const files=["slides_FINAL.pptx","slides_FINAL_v2_actuallyfinal.pptx","the same intro deck, rebuilt again.pptx"];
+   w.body.innerHTML=`<div class="pad"><h2>Trash</h2><p>Slides people rebuilt from scratch because they didn't know Open Pig existed.</p><div class="trash-list">${files.map(f=>`<div><span class="badge ex">PPTX</span>${esc(f)}</div>`).join("")}</div><button class="btn navy" id="empty">Empty trash</button></div>`;
+   $("#empty",w.body).onclick=()=>{w.body.querySelectorAll(".trash-list div").forEach((d,k)=>setTimeout(()=>d.classList.add("bye"),k*120));setTimeout(()=>{w.body.querySelector(".pad").innerHTML=`<h2>Empty.</h2><p class="hand" style="font-size:24px;margin-top:10px">never rebuild from scratch again.</p><button class="btn" data-open="library">Find a lesson instead</button>`},700)};
+ }}
+};
+
+/* ---------- boot ---------- */
+if(me){$("#lock").classList.add("gone");unlock(false)}
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeMenu()}});
+})();
+</script>
+
+</body></html>

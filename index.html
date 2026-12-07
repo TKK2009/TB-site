@@ -76,19 +76,19 @@ a{color:inherit} img{display:block;max-width:100%}
 .bd:hover img{transform:rotate(-8deg) scale(1.08)}
 .bd b{font-family:var(--dsp);font-weight:900;font-size:20px;letter-spacing:-.028em;white-space:nowrap}
 .bd i{font-family:var(--mn);font-size:13px;color:var(--orange);font-weight:600;font-style:normal}
-.nl{display:flex;gap:clamp(14px,1.3vw,20px);align-items:center}
+.nl{display:flex;gap:clamp(12px,1.05vw,17px);align-items:center}
 .ncta{display:flex;gap:10px;align-items:center}
 .nav .btn{white-space:nowrap}
-@media(min-width:1201px) and (max-width:1560px){.nav .bd i{display:none}}
-@media(max-width:1200px){.ncta{display:none}}
+@media(min-width:1301px){.nav .bd i{display:none}}
+@media(max-width:1300px){.ncta{display:none}}
 .btn.sm{padding:11px 16px;font-size:12px}
-.nav a.lk{white-space:nowrap;position:relative;font-family:var(--mn);font-size:12.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:rgba(255,255,255,.72);padding:6px 0;transition:color .2s}
+.nav a.lk{white-space:nowrap;position:relative;font-family:var(--mn);font-size:12.5px;font-weight:500;letter-spacing:.075em;text-transform:uppercase;text-decoration:none;color:rgba(255,255,255,.72);padding:6px 0;transition:color .2s}
 .nav a.lk::after{content:'';position:absolute;left:0;bottom:0;width:0;height:3px;background:var(--orange);transition:width .35s var(--ez)}
 .nav a.lk:hover{color:#fff} .nav a.lk:hover::after,.nav a.lk[aria-current="page"]::after{width:100%}
 .nav a.lk[aria-current="page"]{color:#fff}
-@media(max-width:1200px){.nl{display:none}}
+@media(max-width:1300px){.nl{display:none}}
 .bg{display:none;background:none;border:1px solid var(--line);color:#fff;padding:10px 14px;font-family:var(--mn);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-@media(max-width:1200px){.bg{display:block}}
+@media(max-width:1300px){.bg{display:block}}
 /* below the hamburger breakpoint the bar carries brand + Menu only */
 @media(max-width:600px){
   .nvi{gap:12px;padding:11px var(--gut)}
@@ -105,8 +105,8 @@ a{color:inherit} img{display:block;max-width:100%}
    as the answer for browsers with no container query support. */
 @supports (container-type:inline-size){
   .nav{container-type:inline-size;container-name:nb}
-  @container nb (min-width:1201px){.nl{display:flex}.ncta{display:flex}.bg{display:none}}
-  @container nb (max-width:1200px){.nl{display:none}.ncta{display:none}.bg{display:block}}
+  @container nb (min-width:1301px){.nl{display:flex}.ncta{display:flex}.bg{display:none}}
+  @container nb (max-width:1300px){.nl{display:none}.ncta{display:none}.bg{display:block}}
   @container nb (min-width:601px){
     .nvi{gap:clamp(14px,1.4vw,22px);padding:13px var(--navgut)}
     .bd img{width:54px;height:51px}
@@ -118,9 +118,8 @@ a{color:inherit} img{display:block;max-width:100%}
     .bd b{font-size:18px}
   }
   @container nb (max-width:600px){.nav .bd i{display:none}}
-  @container nb (min-width:601px) and (max-width:1200px){.nav .bd i{display:inline}}
-  @container nb (min-width:1201px) and (max-width:1560px){.nav .bd i{display:none}}
-  @container nb (min-width:1561px){.nav .bd i{display:inline}}
+  @container nb (min-width:601px) and (max-width:1300px){.nav .bd i{display:inline}}
+  @container nb (min-width:1301px){.nav .bd i{display:none}}
   /* the dropdown is inside the scaled bar, so its height comes from the script too */
   .mb.open{max-height:var(--mbmax,calc(100dvh - 76px))}
 }
@@ -961,6 +960,7 @@ img.shot.rv.in{opacity:1;transform:none}
       <a class="lk" href="#" data-go="team">Meet the Team</a>
       <a class="lk" href="#" data-go="robots">Our Robots</a>
       <a class="lk" href="#" data-go="outreach">Outreach</a>
+      <a class="lk" href="#" data-go="openpig">OpenPig</a>
       <a class="lk" href="#" data-go="updates">Updates</a>
       <a class="lk" href="#" data-go="sponsors">Sponsors</a>
       <a class="lk" href="#" data-go="involved">Get Involved</a>
@@ -974,7 +974,7 @@ img.shot.rv.in{opacity:1;transform:none}
   <div class="mb" id="mb">
     <a href="#" data-go="home">Home</a><a href="#" data-go="team">Meet the Team</a>
     <a href="#" data-go="robots">Our Robots</a><a href="#" data-go="outreach">Outreach</a>
-    <a href="#" data-go="updates">Updates</a><a href="#" data-go="sponsors">Sponsors</a>
+    <a href="#" data-go="openpig">OpenPig</a><a href="#" data-go="updates">Updates</a><a href="#" data-go="sponsors">Sponsors</a>
     <a href="#" data-go="involved">Get Involved</a>
     <a href="#" data-go="support">Support Us</a>
     <a class="mbc" href="https://hcb.hackclub.com/donations/start/technobotz" target="_blank" rel="noopener">Donate to the team</a>
@@ -1891,6 +1891,34 @@ img.shot.rv.in{opacity:1;transform:none}
 </div></section>
 </main>
 
+<main class="pg" id="p-openpig">
+<header class="ph1 tight"><div class="wrap">
+  <p class="eb">OpenPig</p><h1>Outreach lessons,<br>free for every team.</h1>
+  <p class="sub">OpenPig is our free, open library of outreach lessons. Proven FIRST teams write the lessons, TechnoBotz reviews them, and every team can use them for free, with the author team credited.</p>
+  <p style="margin-top:32px;display:flex;flex-wrap:wrap;gap:14px"><a class="btn fl" style="font-size:14px;padding:18px 32px" href="openpig/" target="_blank" rel="noopener">Open OpenPig <s aria-hidden="true">&rarr;</s></a> <a class="btn ln" style="font-size:14px;padding:18px 32px" href="openpig/OpenPig_Contributor_Packet.pdf" target="_blank" rel="noopener">Contributor Packet</a></p>
+</div></header>
+
+<section class="sec tight dp"><div class="wrap">
+  <img class="shot rv" src="openpig/thumb.png" alt="The OpenPig desktop, an orange screen with a library of outreach lesson folders" width="1200" height="630" loading="lazy" decoding="async">
+  <h2 class="h2" style="margin-top:clamp(30px,3.6vw,52px)">How OpenPig works</h2>
+  <div class="cds sg">
+    <div class="cd"><p class="tg">01 &middot; Written by teams</p><h3>Proven FIRST teams write the lessons</h3><p>Every lesson comes from a team that has already taught it. The author team is credited on the lesson.</p></div>
+    <div class="cd"><p class="tg">02 &middot; Reviewed by us</p><h3>TechnoBotz reviews each one</h3><p>We read every lesson before it goes in the library, so a new team can pick one up and run it.</p></div>
+    <div class="cd"><p class="tg">03 &middot; Free for everyone</p><h3>Every team can use them</h3><p>No sign-up fee and no cost, for any team. Take a lesson, teach it, and give the author team credit.</p></div>
+  </div>
+</div></section>
+
+<section class="sec ctwrap nv"><div class="wrap">
+  <p class="eb">Get started</p><h2 class="h2">Use it or add to it</h2>
+  <p class="sub">Open the library to find a lesson. If your team has a lesson that works, the contributor packet explains what to send, and the form is inside OpenPig.</p>
+  <div class="ctb sg">
+    <a class="ct" href="openpig/" target="_blank" rel="noopener"><b>Open OpenPig</b><span>Opens in a new tab</span></a>
+    <a class="ct" href="openpig/OpenPig_Contributor_Packet.pdf" target="_blank" rel="noopener"><b>Contributor Packet</b><span>How to write and send a lesson</span></a>
+    <a class="ct" href="mailto:techno23542@gmail.com?subject=OpenPig"><b>Ask us about OpenPig</b><span>Questions from teams and teachers</span></a>
+  </div>
+</div></section>
+</main>
+
 <footer class="ft2">
   <div class="fg">
     <div>
@@ -1900,7 +1928,7 @@ img.shot.rv.in{opacity:1;transform:none}
     </div>
     <div><h4>Explore</h4>
       <a href="#" data-go="home">Home</a><a href="#" data-go="team">Meet the Team</a><a href="#" data-go="robots">Our Robots</a>
-      <a href="#" data-go="outreach">Outreach</a><a href="#" data-go="updates">Updates</a>
+      <a href="#" data-go="outreach">Outreach</a><a href="#" data-go="openpig">OpenPig</a><a href="#" data-go="updates">Updates</a>
       <a href="#" data-go="sponsors">Sponsors</a><a href="#" data-go="involved">Get Involved</a>
       <a href="#" data-go="support">Support Us</a>
     </div>
